@@ -1,0 +1,12 @@
+# Line endings: LF in the repo and on every machine (Mac and Windows),
+# whatever the local git or editor settings are.
+* text=auto eol=lf
+
+# Binary files: never touched
+*.woff2 binary
+*.png binary
+*.jpg binary
+*.jpeg binary
+*.ico binary
+*.pdf binary
+*.tgz binary

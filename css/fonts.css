@@ -1,14 +1,8 @@
-/* Local copies of Inter and Open Sans (@fontsource 5.1.0, SIL Open Font Licence).
-   No request to Google Fonts. */
-@font-face { font-family: "Inter"; font-style: normal; font-weight: 400; font-display: swap; src: url("../fonts/inter-latin-400-normal.woff2") format("woff2"); }
-@font-face { font-family: "Inter"; font-style: normal; font-weight: 500; font-display: swap; src: url("../fonts/inter-latin-500-normal.woff2") format("woff2"); }
-@font-face { font-family: "Inter"; font-style: normal; font-weight: 600; font-display: swap; src: url("../fonts/inter-latin-600-normal.woff2") format("woff2"); }
-@font-face { font-family: "Open Sans"; font-style: normal; font-weight: 400; font-display: swap; src: url("../fonts/open-sans-latin-400-normal.woff2") format("woff2"); }
-@font-face { font-family: "Open Sans"; font-style: normal; font-weight: 600; font-display: swap; src: url("../fonts/open-sans-latin-600-normal.woff2") format("woff2"); }
-/* IBM Plex Sans (@fontsource 5.3.1, SIL Open Font Licence), the page font since 2026-12-09.
-   size-adjust 105.8%: Plex drawn at the size of Inter (x-height 0.546 vs 0.516 em; the same
-   sentence 58.4 vs 55.2 em wide), so every font size set for Inter still fits. */
-@font-face { font-family: "IBM Plex Sans"; font-style: normal; font-weight: 400; font-display: swap; src: url("../fonts/ibm-plex-sans-latin-400-normal.woff2") format("woff2"); size-adjust: 105.8%; }
-@font-face { font-family: "IBM Plex Sans"; font-style: normal; font-weight: 500; font-display: swap; src: url("../fonts/ibm-plex-sans-latin-500-normal.woff2") format("woff2"); size-adjust: 105.8%; }
-@font-face { font-family: "IBM Plex Sans"; font-style: normal; font-weight: 600; font-display: swap; src: url("../fonts/ibm-plex-sans-latin-600-normal.woff2") format("woff2"); size-adjust: 105.8%; }
-@font-face { font-family: "IBM Plex Sans"; font-style: italic; font-weight: 400; font-display: swap; src: url("../fonts/ibm-plex-sans-latin-400-italic.woff2") format("woff2"); size-adjust: 105.8%; }
+/* Onest (@fontsource 5.3.2, SIL Open Font Licence), the page font since 2026-12-14
+   (was IBM Plex Sans from 2026-12-09, Inter before). No request to Google Fonts.
+   size-adjust 102%: Onest drawn at the size of Inter (x-height 0.527 vs 0.546 em; the same
+   sentence 42.9 vs 43.6 em wide), so every font size set for Inter still fits.
+   Onest has no italic: browsers slant the upright for <i>. */
+@font-face { font-family: "Onest"; font-style: normal; font-weight: 400; font-display: swap; src: url("../fonts/onest-latin-400-normal.woff2") format("woff2"); size-adjust: 102%; }
+@font-face { font-family: "Onest"; font-style: normal; font-weight: 500; font-display: swap; src: url("../fonts/onest-latin-500-normal.woff2") format("woff2"); size-adjust: 102%; }
+@font-face { font-family: "Onest"; font-style: normal; font-weight: 600; font-display: swap; src: url("../fonts/onest-latin-600-normal.woff2") format("woff2"); size-adjust: 102%; }

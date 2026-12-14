@@ -373,7 +373,7 @@ window.glRect = function (el) {
       if (G.lang === 'en') return s.length * 7.6;
       if (!mctx) { try { mctx = document.createElement('canvas').getContext('2d'); } catch (e) { mctx = null; } }
       if (!mctx) return s.length * 7.6;
-      mctx.font = '500 13px "IBM Plex Sans", "Noto Sans Arabic", "PingFang SC", "Microsoft YaHei", "Noto Sans CJK SC", sans-serif';
+      mctx.font = '500 13px "Onest", "Noto Sans Arabic", "PingFang SC", "Microsoft YaHei", "Noto Sans CJK SC", sans-serif';
       return mctx.measureText(s).width * 1.06 + 2;
     }
     function S(tag, at, par) {

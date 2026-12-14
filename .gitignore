@@ -10,3 +10,6 @@ CLAUDE.md
 
 # Python cache
 __pycache__/
+
+# Working files from Claude (local only)
+Claude outputs/
