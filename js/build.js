@@ -150,7 +150,7 @@ window.glRect = function (el) {
 
   // ---- The Agreement and the official meetings -----------------------------------
   // Builds the pieces; glance.js places them in #gl-mo-stage. Squares carry data-pos
-  // (order) and data-tip; the stage carries data-agr (the Agreement's place).
+  // (order); the stage carries data-agr (the Agreement's place).
   part('meetings', function () {
     var stage = $('#gl-mo-stage'), mt = D.meetings;
     if (!stage || !mt) return;
@@ -173,30 +173,19 @@ window.glRect = function (el) {
       '<span class="gl-mo-cover-d">' + esc(G.t('Adopted {date}', { date: G.date('2023-06-19') })) + '</span></span>';
     (stage.closest('.gl-mo') || stage).appendChild(agr);   // outside the stage: it travels between the two parts
 
-    // ENB summary report per meeting: a square with a report is a link
-    var ENB = {
-      igc1: 'https://enb.iisd.org/events/1st-session-intergovernmental-conference-igc-international-legally-binding-instrument-12',
-      igc2: 'https://enb.iisd.org/events/2nd-session-intergovernmental-conference-igc-conservation-and-sustainable-use-marine/summary',
-      igc3: 'https://enb.iisd.org/events/3rd-session-intergovernmental-conference-igc-conservation-and-sustainable-use-marine/summary',
-      igc4: 'https://enb.iisd.org/marine-biodiversity-beyond-national-jurisdiction-bbnj-igc4-summary',
-      igc5: 'https://enb.iisd.org/marine-biodiversity-beyond-national-jurisdiction-bbnj-igc5-summary',
-      'igc5.2': 'https://enb.iisd.org/marine-biodiversity-beyond-national-jurisdiction-bbnj-igc5-resumed-summary',
-      'igc5.3': 'https://enb.iisd.org/marine-biodiversity-beyond-national-jurisdiction-bbnj-igc5-further-resumed-summary',
-      prepcom1: 'https://enb.iisd.org/marine-biodiversity-beyond-national-jurisdiction-bbnj-cop-prepcom1-summary',
-      prepcom2: 'https://enb.iisd.org/marine-biodiversity-beyond-national-jurisdiction-bbnj-cop-prepcom2-briefing-note',
-      prepcom3: 'https://enb.iisd.org/marine-biodiversity-beyond-national-jurisdiction-bbnj-cop-prepcom3-summary'
-    };
-
+    // a square with documents (data/meeting_docs.js) is a button: glance.js opens its panel
+    var DOCS = window.MEETING_DOCS || {}, box2 = $('#gl-mo-docs');
     function square(m, pos, outline) {
-      var url = m.key ? ENB[m.key] : null;
-      var box = el(url ? 'a' : 'div', 'gl-meet is-hid' + (outline ? ' gl-meet-next' : '') + (url ? ' gl-meet-link' : ''));
-      if (url) {
-        box.href = url; box.target = '_blank'; box.rel = 'noopener';
-        box.setAttribute('aria-label', G.t('{label}: Earth Negotiations Bulletin summary report', { label: m.label }));
-        box.setAttribute('data-tip2', G.t('Click for the ENB summary report'));
+      var docs = box2 && m.key ? DOCS[m.key] : null;
+      var box = el(docs ? 'button' : 'div', 'gl-meet is-hid' + (outline ? ' gl-meet-next' : '') + (docs ? ' gl-meet-link' : ''));
+      if (docs) {
+        box.type = 'button';
+        box.setAttribute('data-k', m.key);
+        box.setAttribute('aria-expanded', 'false');
+        box.setAttribute('aria-controls', 'gl-mo-docs');
+        docPanel(m, docs);
       }
       box.setAttribute('data-pos', pos);
-      box.setAttribute('data-tip', G.enTip(m.tip));
       var sq = el('div', 'gl-meet-sq');
       if (!outline) sq.style.background = PAL[m.cls] || PAL.cop;
       box.appendChild(sq);
@@ -204,14 +193,29 @@ window.glRect = function (el) {
       box.appendChild(el('div', 'gl-meet-yr', esc(m.years)));
       stage.appendChild(box);
     }
+    // one panel per meeting: name, dates and context, links
+    function docPanel(m, d) {
+      var p = el('div', 'gl-mo-doc');
+      p.hidden = true;
+      p.setAttribute('data-k', m.key);
+      // UN documents open in the page language (German is not a UN language)
+      var lang = ['ar', 'es', 'fr', 'ru', 'zh'].indexOf(G.lang) < 0 ? 'en' : G.lang;
+      // the dates are the first sentence of the text
+      var when = G.enRange(m.tip.split(': ')[1] || '');
+      when = when.charAt(0).toUpperCase() + when.slice(1) + (G.lang === 'zh' ? '\u3002' : '. ');
+      p.innerHTML = '<h3>' + esc(m.label) + '</h3><p>' + esc(when + G.t(d.text)) + '</p><ul>' + d.docs.map(function (x) {
+        var url = x.url || 'https://docs.un.org/' + lang + '/' + x.symbol;
+        var code = x.symbol ? '<bdi dir="ltr">' + esc(x.symbol) + '</bdi>' : x.note ? esc(G.t(x.note)) : '';
+        return '<li><a href="' + esc(url) + '" target="_blank" rel="noopener">' + esc(G.t(x.title)) + (code ? ' (' + code + ')' : '') + '</a></li>';
+      }).join('') + '</ul>';
+      box2.appendChild(p);
+    }
     off.forEach(function (m) { square(m, m.ord); });
     // COP-1 as an outline, last, until it is in the data
     if (!mt.has_cop) {
-      square({ cls: 'cop', label: 'CoP-1', years: G.monthYear('2027-01-01'),
-               tip: G.t('CoP-1: {date}, New York', { date: G.monthYear('2027-01-01') }) },
+      square({ cls: 'cop', label: 'CoP-1', years: G.monthYear('2027-01-01') },
              off.length, true);
     }
-    stage.appendChild(el('div', 'gl-mo-tip'));
 
     // colour key: one entry per meeting type in the row
     var leg = $('#gl-mo-legend');

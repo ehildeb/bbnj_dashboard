@@ -361,21 +361,21 @@ a { color: #006AB4; }
 .gl-shell .gl-pkg-slot-l:empty { display: none; }
 .gl-shell .gl-pkg-slot-l { width: 100%; max-width: 520px; }
 .gl-shell .gl-pkg-sec.is-open .gl-pkg-hint { display: none; }
-/* "Read more" button under the hint, or under the cards once they have moved */
+/* "Read more" button under the hint, or under the cards once they have moved; all text in one style */
 .gl-shell .gl-pkg-more {
-  display: inline-flex; align-items: center; gap: 10px; align-self: flex-start;
+  display: inline-block; align-self: flex-start; line-height: 1.35;
   padding: 10px 18px; border: 1px solid #b8c4d0; border-radius: 3px; background: #ffffff;
   color: #002F62; text-decoration: none; font-size: 15px; font-weight: 500;
 }
 .gl-shell .gl-pkg-more:hover { border-color: #006AB4; color: #006AB4; }
-.gl-shell .gl-pkg-more-n { font-size: 13px; font-weight: 400; color: #6b737b; }
-.gl-shell .gl-pkg-more .gl-ext { flex-shrink: 0; }
+.gl-shell .gl-pkg-more-n { margin-inline-start: 0.28em; }
+.gl-shell .gl-pkg-more .gl-ext { margin-inline-start: 8px; vertical-align: -1px; }
 .gl-shell .gl-pkg-sec.is-open .gl-pkg { min-height: 80px; padding: 14px 16px; gap: 8px; }
 .gl-shell .gl-pkg-sec.is-open .gl-pkg-name { font-size: 15px; }
 .gl-shell .gl-pkg-panel { display: none; }
 .gl-shell .gl-pkg-sec.is-open .gl-pkg-panel {
   display: flex; flex-direction: column; gap: 14px; text-align: left;
-  border-left: 3px solid var(--pk, #5cc79a); padding: 6px 0 6px 24px; animation: gl-panel 0.5s ease 0.15s both;
+  padding: 6px 0; animation: gl-panel 0.5s ease 0.15s both;
 }
 .gl-shell .gl-pkg-h { margin: 0; font-size: clamp(22px, 2.2vw, 28px); font-weight: 500; line-height: 1.2; color: #002F62; }
 .gl-shell .gl-pkg-panel .gl-pkg-texts { min-height: 0; }
@@ -667,12 +667,20 @@ a { color: #006AB4; }
 .gl-shell .gl-mo-cover-k { font-size: 24px; letter-spacing: 0.08em; text-transform: uppercase; }
 .gl-shell .gl-mo-cover-t { font-size: 13.5px; line-height: 1.45; color: #363c42; }
 .gl-shell .gl-mo-cover-d { font-size: 12.5px; color: #6b737b; border-top: 1px solid #dfe4ea; padding-top: 10px; }
-.gl-shell .gl-mo-tip {
-  position: fixed; z-index: 50; display: none; pointer-events: none; transform: translate(-50%, -100%);
-  background: #002F62; color: #ffffff; font-size: 12px; line-height: 1.4; padding: 4px 9px;
-  border-radius: 3px; white-space: pre; left: 0; top: 0;   /* pre: a second line for the ENB hint */
-}
-.gl-shell .gl-meet-link { cursor: pointer; text-decoration: none; color: inherit; }
+.gl-shell .gl-meet-link { cursor: pointer; background: none; border: 0; padding: 0; font: inherit; color: inherit; }
+.gl-shell .gl-meet-link:hover .gl-meet-sq { box-shadow: 0 0 0 2px #f4f6f8, 0 0 0 3px #8299b1; }
+.gl-shell .gl-meet-link.is-active .gl-meet-sq { box-shadow: 0 0 0 2px #f4f6f8, 0 0 0 4px #002F62; }
+.gl-shell .gl-meet-link.is-active .gl-meet-lbl { color: #002F62; font-weight: 600; }
+/* outcome documents of the clicked meeting, under the row */
+.gl-shell .gl-mo-docs { width: 100%; max-width: 820px; scroll-margin-bottom: 32px; }
+.gl-shell .gl-mo-doc { padding: 6px 0; text-align: left; }
+.gl-shell .gl-mo-doc h3 { margin: 0 0 10px; font-size: clamp(20px, 2vw, 24px); font-weight: 500; line-height: 1.25; color: #002F62; }
+.gl-shell .gl-mo-doc p { margin: 0 0 14px; font-size: clamp(16px, 1.3vw, 18px); line-height: 1.5; color: #363c42; }
+.gl-shell .gl-mo-doc ul { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 10px; }
+.gl-shell .gl-mo-doc a { font-size: 16px; line-height: 1.4; color: #006AB4; text-decoration: underline; text-underline-offset: 3px; }
+.gl-shell .gl-mo-doc a:hover { color: #002F62; }
+.gl-anim .gl-shell .gl-mo-doc:not([hidden]) { animation: gl-panel 0.4s ease both; }
+.gl-anim .gl-shell .gl-mo:not(.is-in) .gl-mo-docs { visibility: hidden; }   /* goes with the row */
 .gl-shell .gl-row-legend { display: flex; flex-wrap: wrap; justify-content: center; gap: 8px 20px; font-size: 12px; color: #4a5560; }
 .gl-shell .gl-chart-key { display: inline-flex; align-items: center; gap: 6px; }
 .gl-shell .gl-legend-sw { width: 10px; height: 10px; display: inline-block; }
@@ -957,7 +965,7 @@ html:not(.gl-anim) .gl-shell .gl-mo-slot { display: none; }   /* no float: the A
 .gl-shell .gl-cop-hint { margin: 0; color: #6b737b; }   /* above the panel, so it never moves */
 .gl-shell .gl-cop-panel { min-height: 330px; }   /* about the tallest text, so the column keeps its height */
 /* the text panel like the open package element: a stripe in the body's colour on the left */
-.gl-shell .gl-cop-info { border-left: 3px solid var(--c); padding: 6px 0 6px 24px; }
+.gl-shell .gl-cop-info { padding: 6px 0; }
 .gl-shell .gl-cop-info h3 { margin: 0 0 12px; font-size: clamp(22px, 2.2vw, 28px); font-weight: 500; color: #002F62; line-height: 1.2; }
 .gl-shell .gl-cop-info p { margin: 0; font-size: clamp(17px, 1.35vw, 20px); line-height: 1.55; color: #363c42; }
 .gl-shell .gl-cop-info .gl-cop-paper { margin-top: 12px; }   /* paper links in their own paragraph, same size as the text */
@@ -1168,7 +1176,7 @@ html:not(.gl-anim) .gl-shell .gl-mo-slot { display: none; }   /* no float: the A
   .gl-shell .gl-cop-node::after { content: "+"; position: absolute; right: 14px; top: 50%; transform: translateY(-50%); font-size: 18px; font-weight: 400; opacity: 0.6; }
   .gl-shell .gl-cop-node.is-active::after { content: "\2212"; }
   .gl-shell .gl-cop-panel { min-height: 0; margin: 4px 0 10px; }
-  .gl-shell .gl-cop-info { padding: 4px 0 4px 16px; }
+  .gl-shell .gl-cop-info { padding: 4px 0; }
   .gl-shell .gl-cop-info h3 { font-size: 20px; }
   .gl-shell .gl-cop-info p { font-size: 16px; }
   .gl-shell .gl-cop-hint { margin-bottom: 4px; }
@@ -1183,6 +1191,22 @@ html:not(.gl-anim) .gl-shell .gl-mo-slot { display: none; }   /* no float: the A
 /* Chairs and facilitators: two columns, each working group a stripe in its package colour */
 .gl-shell .gl-cl { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0 64px;
   width: 100%; max-width: 1040px; margin-top: 28px; text-align: left; }
+/* the facilitator list opens and closes with a button (closed at first) */
+.gl-shell .gl-cl-box { width: 100%; }
+.gl-shell .gl-cl-box summary {
+  display: inline-flex; align-items: center; gap: 10px; list-style: none; cursor: pointer;
+  padding: 10px 18px; border: 1px solid #b8c4d0; border-radius: 3px; background: #ffffff;
+  color: #002F62; font-size: 15px; font-weight: 500; line-height: 1.35;
+}
+.gl-shell .gl-cl-box summary::-webkit-details-marker { display: none; }
+.gl-shell .gl-cl-box summary:hover { border-color: #006AB4; color: #006AB4; }
+.gl-shell .gl-cl-box summary::after {
+  content: ""; flex-shrink: 0; width: 6px; height: 6px; margin-top: -4px; border-right: 1.5px solid currentColor; border-bottom: 1.5px solid currentColor;
+  transform: rotate(45deg); transition: transform 0.15s ease;
+}
+.gl-shell .gl-cl-box[open] summary::after { transform: rotate(225deg); margin-top: 3px; }
+.gl-shell .gl-cl-box[open] .gl-cl { margin-top: 24px; }
+.gl-anim .gl-shell .gl-cl-box[open] .gl-cl { animation: gl-fade 0.4s ease; }
 .gl-shell .gl-cl-head { margin: 0 0 6px; font-size: 13px; font-weight: 500; letter-spacing: 0.02em;
   color: #8a929a; text-transform: none; }
 .gl-shell .gl-cl-item { --pk: #a3adb7; padding: 0; }   /* no colour edge: the heading carries the package colour (Emil, 2026-12-09) */

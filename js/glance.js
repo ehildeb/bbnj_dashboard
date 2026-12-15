@@ -900,22 +900,26 @@ function glQuality() {
     });
   }
 
-  // Tooltip for the meetings and the Agreement
-  function moTip(stage) {
-    var tip = stage.querySelector('.gl-mo-tip');
-    if (!tip) return;
-    stage.addEventListener('mousemove', function (e) {
-      var t = e.target && e.target.closest ? e.target.closest('.gl-meet:not(.is-hid)') : null;
-      if (!t) { tip.style.display = 'none'; return; }
-      var r = glRect(t.querySelector('.gl-meet-sq') || t);
-      var t2 = t.getAttribute('data-tip2');
-      tip.textContent = t.getAttribute('data-tip') + (t2 ? '\n' + t2 : '');
-      tip.style.display = 'block';
-      tip.style.left = (r.left + r.width / 2) + 'px';
-      tip.style.top = (r.top - 6) + 'px';
+  // Outcome documents: a click on a meeting opens its panel under the row, another
+  // click closes it
+  function moDocs(stage, box) {
+    var sq = stage.querySelectorAll('.gl-meet-link'), ps = box.querySelectorAll('.gl-mo-doc'), cur = null;
+    Array.prototype.forEach.call(sq, function (b) {
+      b.addEventListener('click', function () {
+        var k = b.getAttribute('data-k');
+        cur = k === cur ? null : k;
+        Array.prototype.forEach.call(sq, function (x) {
+          var on = x.getAttribute('data-k') === cur;
+          x.classList.toggle('is-active', on);
+          x.setAttribute('aria-expanded', on ? 'true' : 'false');
+        });
+        Array.prototype.forEach.call(ps, function (p) { p.hidden = p.getAttribute('data-k') !== cur; });
+        // low on the screen: scroll just enough to show the whole panel
+        if (cur && box.getBoundingClientRect().bottom > window.innerHeight) {
+          box.scrollIntoView({ block: 'end', behavior: anim ? 'smooth' : 'auto' });
+        }
+      });
     });
-    stage.addEventListener('mouseleave', function () { tip.style.display = 'none'; });
-    document.addEventListener('scroll', function () { tip.style.display = 'none'; }, { passive: true, capture: true });
   }
 
   // ---- Negotiation room: dots pop in on one canvas ------------------------------
@@ -985,7 +989,8 @@ function glQuality() {
     if (room) roomAnim(room);
     if (moSec) {
       var st = moSec.querySelector('.gl-mo-stage');
-      if (st) moTip(st);
+      var docs = moSec.querySelector('#gl-mo-docs');
+      if (st && docs) moDocs(st, docs);
     }
     update();
     document.addEventListener('scroll', schedule, { passive: true, capture: true });

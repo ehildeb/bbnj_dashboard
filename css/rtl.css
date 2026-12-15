@@ -57,7 +57,6 @@
 [dir="rtl"] .gl-shell .gl-gr-legend,
 [dir="rtl"] .gl-shell .gl-gr-tip,
 [dir="rtl"] .gl-shell .gl-mo-cover,
-[dir="rtl"] .gl-shell .gl-mo-tip,
 [dir="rtl"] .gl-shell .gl-act-tip,
 [dir="rtl"] .gl-shell .gl-g-tip,
 [dir="rtl"] .gl-shell .gl-io-tip,
@@ -71,10 +70,9 @@
 [dir="rtl"] .gl-shell .gl-who-v { direction: ltr; unicode-bidi: isolate; }
 
 /* ---- borders and paddings on the start side -------------------------------- */
-[dir="rtl"] .gl-shell .gl-pkg-sec.is-open .gl-pkg-panel { border-left: 0; border-right: 3px solid var(--pk, #5cc79a); padding: 6px 24px 6px 0; }
 [dir="rtl"] .gl-shell .gl-pkg:hover, [dir="rtl"] .gl-shell .gl-pkg.is-active { border-color: var(--pk, #5cc79a); }
 [dir="rtl"] .gl-shell .gl-cop-node { justify-content: flex-start; }
-[dir="rtl"] .gl-shell .gl-cop-info { border-left: 0; border-right: 3px solid var(--c); padding: 6px 24px 6px 0; }
+[dir="rtl"] .gl-shell .gl-mo-doc { text-align: right; }
 [dir="rtl"] .gl-shell .gl-cl-item li span { margin-left: 0; margin-right: 6px; }
 [dir="rtl"] .gl-shell .gl-who-n + .gl-who-n { border-left: 0; border-right: 1px solid #e1e6eb; }
 [dir="rtl"] .gl-shell .gl-lit-shot { border-right: 0; border-left: 1px solid #b8c4d0; }
